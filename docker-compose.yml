@@ -1,0 +1,34 @@
+services:
+  server:
+    build: .
+    image: md5-phone-system:latest
+    command: ["server", "-config", "/app/configs/rocksdb.yaml", "-db-path", "/data/db", "-addr", ":8080"]
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./configs:/app/configs
+      - ./data:/data
+
+  generator:
+    build: .
+    image: md5-phone-system:latest
+    command: ["generator", "-start-phone", "13800000000", "-count", "1000", "-output", "/data/work/raw.bin"]
+    volumes:
+      - ./configs:/app/configs
+      - ./data:/data
+
+  sorter:
+    build: .
+    image: md5-phone-system:latest
+    command: ["sorter", "-input", "/data/work/raw.bin", "-temp-dir", "/data/work/chunks", "-output", "/data/work/sorted.bin", "-records-per-chunk", "1000"]
+    volumes:
+      - ./configs:/app/configs
+      - ./data:/data
+
+  sstbuilder:
+    build: .
+    image: md5-phone-system:latest
+    command: ["sstbuilder", "-input", "/data/work/sorted.bin", "-sst-output", "/data/work/data.sst", "-db-path", "/data/db", "-config", "/app/configs/rocksdb.yaml"]
+    volumes:
+      - ./configs:/app/configs
+      - ./data:/data

@@ -1,0 +1,10 @@
+data/
+
+*.log
+*.sst
+
+.idea/workspace.xml
+.idea/tasks.xml
+.idea/shelf/
+
+/tmp/

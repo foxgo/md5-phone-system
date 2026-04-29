@@ -1,0 +1,16 @@
+server:
+  addr: ":8080"
+
+sort:
+  records_per_chunk: 100000
+
+work:
+  batch_size: 100000
+
+rocksdb:
+  block_cache_mb: 512
+  write_buffer_size_mb: 128
+  max_background_jobs: 8
+  compression: lz4
+  bloom_filter_bits: 10
+  target_file_size_base_mb: 256
